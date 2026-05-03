@@ -1,0 +1,29 @@
+# ─── DEV Profile ──────────────────────────────────────────────────────────────
+spring:
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/urlshortener
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  # Redis (local, no password)
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      timeout: 2000ms
+
+  # Show SQL in dev for easier debugging
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    com.urlshortner: DEBUG
+    org.springframework.data.redis: INFO

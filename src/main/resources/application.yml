@@ -1,0 +1,48 @@
+# ─── Common / Shared Configuration ────────────────────────────────────────────
+spring:
+  application:
+    name: url-shortener
+  profiles:
+    active: dev
+
+  # JPA / Hibernate (shared defaults)
+  jpa:
+    open-in-view: false          # Suppress "open-in-view is enabled" warning
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        # Dialect is auto-detected by Hibernate 6; explicit setting is deprecated.
+        format_sql: true
+
+  # Cache (Redis)
+  cache:
+    type: redis
+    redis:
+      time-to-live: 86400000   # 24 hours in ms
+      cache-null-values: false
+
+  mvc:
+    # Throw NoHandlerFoundException for unmatched routes so GlobalExceptionHandler
+    # can return a proper 404 instead of falling through to the 500 catch-all.
+    throw-exception-if-no-handler-found: true
+
+# Application-level properties
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  short-code-length: 6
+  default-expiry-days: 365
+  cache:
+    short-url-ttl-seconds: 86400   # 24h
+
+server:
+  port: 8080
+
+# Springdoc / Swagger UI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
